@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一品探花主页_一品探花品牌官网_一品探花最新资讯与会员服务</title>
+<meta name="description" content="一品探花主页是品牌官方入口，提供一品探花最新资讯、人物故事、公益活动、会员权益与线下体验预约，打造可信赖的品茶探访平台。">
+<meta name="keywords" content="一品探花,一品探花主页,一品探花品牌,一品探花资讯,一品探花会员">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://www.yipintanhua.example/">
+<style>
+  :root{
+    --primary:#0f766e;
+    --primary-dark:#0b4f4a;
+    --accent:#c2410c;
+    --accent-soft:#fef3e6;
+    --ink:#1f2a2e;
+    --ink-soft:#4b5b61;
+    --line:#dbe6e4;
+    --bg:#f4f8f7;
+    --bg-alt:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(11,79,74,.09);
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+    outline:3px solid #f59e0b;
+    outline-offset:2px;
+    border-radius:8px;
+  }
+  .wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  /* ===== Header ===== */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(10px);
+  }
+  .topbar{
+    display:flex;align-items:center;gap:1rem;
+    justify-content:space-between;
+    padding:.7rem 0;
+  }
+  .logo{
+    font-size:1.35rem;font-weight:800;letter-spacing:.06em;
+    color:var(--primary-dark);display:flex;align-items:center;gap:.55rem;
+    text-decoration:none;white-space:nowrap;
+  }
+  .logo .mark{
+    width:2.1rem;height:2.1rem;border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),#2bb3a6);
+    color:#fff;display:grid;place-items:center;
+    font-size:.95rem;font-weight:700;letter-spacing:0;
+    box-shadow:0 4px 12px rgba(15,118,110,.35);
+  }
+  .nav-toggle{
+    display:none;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;
+    color:var(--primary-dark);cursor:pointer;
+  }
+  nav.main ul{
+    list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;
+    font-size:.95rem;
+  }
+  nav.main a{
+    color:var(--ink-soft);font-weight:600;padding:.3rem 0;
+    border-bottom:2px solid transparent;display:inline-block;
+  }
+  nav.main a:hover,nav.main a.active{
+    color:var(--primary-dark);border-bottom-color:var(--primary);text-decoration:none;
+  }
+  .header-tools{display:flex;align-items:center;gap:.6rem}
+  .search-box{position:relative}
+  .search-box input{
+    width:clamp(8rem,22vw,14rem);
+    padding:.5rem .8rem .5rem 2rem;
+    border:1px solid var(--line);border-radius:999px;
+    background:var(--bg);color:var(--ink);font-size:.9rem;
+    transition:border-color .2s,background .2s;
+  }
+  .search-box input:focus{border-color:var(--primary);background:#fff}
+  .search-box::before{
+    content:"⌕";position:absolute;left:.65rem;top:50%;transform:translateY(-50%);
+    color:var(--primary);font-size:1.05rem;pointer-events:none;
+  }
+  .btn{
+    display:inline-block;padding:.62rem 1.25rem;border-radius:999px;
+    border:1px solid transparent;cursor:pointer;font:inherit;font-weight:700;
+    background:var(--primary);color:#fff;transition:transform .18s,box-shadow .2s,background .2s;
+  }
+  .btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,118,110,.28);text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--primary-dark);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;color:#f2fbf9;
+    background:
+      linear-gradient(120deg,rgba(11,79,74,.92) 0%,rgba(15,118,110,.82) 55%,rgba(194,65,12,.62) 100%),
+      url("https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+    padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);
+    align-items:center;
+  }
+  .tag{
+    display:inline-block;font-size:.8rem;letter-spacing:.16em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:.28rem .85rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.25;margin:0 0 1rem;
+    font-weight:800;letter-spacing:.02em;
+  }
+  .hero p.lead{font-size:clamp(.95rem,1.6vw,1.08rem);color:#dcf3ef;max-width:34rem;margin:0 0 1.6rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+  .hero .btn.ghost:hover{background:#fff;color:var(--primary-dark)}
+  .hero-card{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+    border-radius:var(--radius);padding:1.4rem;backdrop-filter:blur(6px);
+  }
+  .hero-card h2{font-size:1.05rem;margin:.2rem 0 .9rem;color:#fff}
+  .hero-card ul{margin:0;padding-left:1.1rem;font-size:.92rem;color:#dcf3ef}
+  .hero-card li{margin-bottom:.45rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.3rem}
+  .stat{text-align:center;border-radius:12px;padding:.7rem .4rem;background:rgba(255,255,255,.14)}
+  .stat b{display:block;font-size:1.35rem;color:#fff;line-height:1.2}
+  .stat span{font-size:.76rem;color:#cdeae6}
+
+  /* ===== Sections ===== */
+  section{padding:clamp(2.4rem,5vw,4rem) 0}
+  section:nth-of-type(even){background:var(--bg-alt)}
+  .sec-head{max-width:44rem;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+  .sec-head .eyebrow{
+    color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .sec-head h2{
+    font-size:clamp(1.45rem,3vw,2rem);margin:.3rem 0 .7rem;color:var(--primary-dark);
+    letter-spacing:.01em;
+  }
+  .sec-head p{color:var(--ink-soft);margin:0}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .2s,box-shadow .25s,border-color .2s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bfded9}
+  .card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card-body h3{margin:0;font-size:1.08rem;color:var(--primary-dark)}
+  .card-body p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+  .chip{
+    display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;
+    padding:.16rem .65rem;align-self:flex-start;
+  }
+  .meta{font-size:.78rem;color:#7b8b90}
+
+  /* ===== news list ===== */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem;
+  }
+  .filter-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.35rem .95rem;font:inherit;font-size:.85rem;color:var(--ink-soft);
+    cursor:pointer;transition:.2s;
+  }
+  .filter-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
+  .filter-btn[aria-pressed="true"]{
+    background:var(--primary);color:#fff;border-color:var(--primary);
+    box-shadow:0 5px 14px rgba(15,118,110,.25);
+  }
+  .news-list{display:grid;gap:.9rem}
+  .news-item{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--primary);
+    border-radius:12px;padding:1rem 1.1rem;transition:box-shadow .2s,transform .2s;
+  }
+  .news-item:hover{box-shadow:var(--shadow);transform:translateX(3px)}
+  .news-item h3{margin:0 0 .35rem;font-size:1.02rem;color:var(--primary-dark)}
+  .news-item p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+  .news-item .meta{display:block;margin-top:.45rem}
+  .empty-tip{
+    display:none;padding:1rem;border:1px dashed var(--line);border-radius:12px;
+    color:var(--ink-soft);background:var(--accent-soft);font-size:.92rem;
+  }
+
+  /* ===== About split ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:center}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+  .split h2{font-size:clamp(1.4rem,3vw,1.9rem);color:var(--primary-dark);margin:.2rem 0 .8rem}
+  .split p{color:var(--ink-soft);font-size:.95rem}
+  .ticks{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+  .ticks li{position:relative;padding-left:1.6rem;font-size:.93rem;color:var(--ink)}
+  .ticks li::before{
+    content:"✓";position:absolute;left:0;top:0;color:var(--primary);
+    font-weight:800;
+  }
+
+  /* ===== Services tiles ===== */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+  .tile{
+    background:linear-gradient(180deg,#fff 0%,#f2faf8 100%);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem 1.2rem;transition:transform .2s,box-shadow .25s;
+  }
+  .tile:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .tile .ico{
+    width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+    background:var(--primary);color:#fff;font-size:1.25rem;font-weight:800;margin-bottom:.7rem;
+  }
+  .tile h3{margin:0 0 .4rem;font-size:1.03rem;color:var(--primary-dark)}
+  .tile p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+
+  /* ===== FAQ ===== */
+  .faq{display:grid;gap:.7rem;max-width:56rem}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:.9rem 1.1rem;transition:border-color .2s,box-shadow .2s;
+  }
+  details[open]{border-color:#bfded9;box-shadow:var(--shadow)}
+  summary{
+    cursor:pointer;font-weight:700;color:var(--primary-dark);
+    list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--accent);font-weight:800}
+  details[open] summary::after{content:"－"}
+  details p{margin:.7rem 0 0;font-size:.9rem;color:var(--ink-soft)}
+
+  /* ===== CTA ===== */
+  .cta-band{
+    background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,#159a8c);
+    color:#f2fbf9;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  }
+  .cta-band h2{margin:.2rem 0 .6rem;font-size:clamp(1.4rem,3vw,1.9rem)}
+  .cta-band p{margin:0;color:#d6f1ec;font-size:.93rem}
+  .cta-form{display:grid;gap:.6rem}
+  .cta-form input,.cta-form select{
+    width:100%;padding:.62rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:.9rem;
+  }
+  .cta-form input::placeholder{color:#c6e8e3}
+  .cta-form select option{color:#1f2a2e}
+  .cta-form .btn{background:#fff;color:var(--primary-dark)}
+  .cta-form .btn:hover{background:var(--accent-soft);color:var(--accent)}
+  .form-msg{font-size:.85rem;color:#ffe4c4;min-height:1.2em}
+
+  /* ===== Footer ===== */
+  footer.site{
+    background:#0c3f3b;color:#c9e6e2;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+  footer h3{color:#fff;font-size:.95rem;margin:0 0 .7rem;letter-spacing:.05em}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.86rem}
+  footer a{color:#a9d6d1}
+  footer a:hover{color:#fff}
+  .foot-brand p{font-size:.86rem;color:#a9d6d1;max-width:26rem}
+  .copy{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+    font-size:.8rem;color:#8fc4bf;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+  }
+
+  /* ===== floating / toast ===== */
+  #toTop{
+    position:fixed;right:1rem;bottom:1.2rem;z-index:70;
+    width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+    background:var(--primary);color:#fff;font-size:1.15rem;font-weight:800;
+    box-shadow:0 8px 22px rgba(11,79,74,.35);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;transform:none}
+  #toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,14px);
+    background:#0c3f3b;color:#fff;padding:.65rem 1.15rem;border-radius:999px;
+    font-size:.88rem;z-index:90;opacity:0;pointer-events:none;transition:.25s;
+    box-shadow:0 10px 26px rgba(0,0,0,.25);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== responsive ===== */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .cta-band{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+      box-shadow:0 12px 24px rgba(11,79,74,.1);
+    }
+    nav.main.open{max-height:26rem}
+    nav.main ul{flex-direction:column;gap:0;padding:.4rem 1rem 1rem}
+    nav.main li{border-bottom:1px solid var(--line)}
+    nav.main li:last-child{border-bottom:none}
+    nav.main a{display:block;padding:.75rem 0;border-bottom:none}
+    .topbar{flex-wrap:wrap}
+    .search-box{order:3;width:100%}
+    .search-box input{width:100%}
+    .split{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .hero{padding:2.2rem 0}
+    .stats{grid-template-columns:1fr;gap:.5rem}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:.55rem .8rem}
+    .stat b{font-size:1.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap topbar">
+    <a class="logo" href="#top" aria-label="一品探花主页 官方入口">
+      <span class="mark" aria-hidden="true">品</span>一品探花主页
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#brand">品牌故事</a></li>
+        <li><a href="#news">最新资讯</a></li>
+        <li><a href="#service">会员权益</a></li>
+        <li><a href="#scene">探访场景</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">预约体验</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <div class="search-box">
+        <label class="sr-only" for="siteSearch">搜索一品探花资讯</label>
+        <input id="siteSearch" type="search" placeholder="搜索资讯、场景或人物" autocomplete="off">
+      </div>
+      <button class="btn ghost" id="copyLink" type="button">复制链接</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">一品探花 · 官方主页</span>
+        <h1 id="heroTitle">一品探花主页：以茶为媒，探访有温度的人与地</h1>
+        <p class="lead">
+          一品探花主页是品牌面向公众的官方信息窗口。这里汇集一品探花最新动态、探访人物、城市茶叙活动与会员权益说明，
+          让每一次到访都有依据、有记录、有回响。我们相信，真正的好茶需要走到产地去看，好故事需要坐下来慢慢听。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#join">预约一次线下探访</a>
+          <a class="btn ghost" href="#news">查看最新资讯</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="本季探花快报">
+        <h2>本季探花快报</h2>
+        <ul>
+          <li>十二月茶叙主题：冬藏与温度，共三场城市场次。</li>
+          <li>产地纪实新片《山场一日》上线，记录采制全程。</li>
+          <li>会员年卡焕新，新增陪访与仓储代管权益。</li>
+          <li>公益茶课新增三个社区站，报名通道已开放。</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>126</b><span>城市茶叙场次</span></div>
+          <div class="stat"><b>48</b><span>产地探访村庄</span></div>
+          <div class="stat"><b>9.6</b><span>会员综合评分</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 品牌故事 ================= -->
+  <section id="brand" aria-labelledby="brandTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Brand Story</span>
+        <h2 id="brandTitle">一品探花是谁：从一次田间走访开始</h2>
+        <p>我们把“探”当作方法，把“花”当作线索——茶有花期，人有时令，一品探花主页记录的正是这些随季节变化的细节。</p>
+      </div>
+
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1523920290228-4f321a939b4c?auto=format&fit=crop&w=900&q=60"
+             alt="一品探花团队在茶园中查看新芽长势，记录采制情况" loading="lazy" width="900" height="675">
+        <div>
+          <h2>品牌的起点与坚持</h2>
+          <p>
+            一品探花起步于一次并不顺利的山区走访。那一年雨水多，山路泥泞，团队花了整整两天才见到第一批采茶人。
+            正是这次经历让品牌确定了方向：先去看，再去说；先理解人的作息，再谈产品的好坏。
+            一品探花主页从不使用夸张的营销词，而是用时间线、地图坐标与实地影音作为主要表达方式。
+          </p>
+          <p>
+            多年下来，我们的探访足迹覆盖了东南丘陵、西南山地与华南沿海的多个产区。
+            每一位入镜的茶农、制茶师傅、返乡青年都留下可查的探访编号，方便会员按编号回溯那次行程的天气、海拔与采摘窗口。
+            这种近乎固执的记录方式，构成了品牌最核心的信任基础。
+          </p>
+          <ul class="ticks">
+            <li>探访以实地为先：每次走访至少停留一个完整采制周期。</li>
+            <li>人物有档案：入镜者均获得其本人确认与署名权。</li>
+            <li>内容可回溯：每期资讯附带编号、坐标与拍摄日期。</li>
+            <li>价格透明：会员价与散客价的差异原因逐条公开。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 最新资讯 ================= -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Latest News</span>
+        <h2 id="newsTitle">一品探花最新资讯与动态</h2>
+        <p>以下为一品探花主页近期发布的内容摘要，可按标签筛选，关键词搜索框同样支持实时过滤。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按标签筛选资讯">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-btn" type="button" data-filter="产地" aria-pressed="false">产地</button>
+        <button class="filter-btn" type="button" data-filter="人物" aria-pressed="false">人物</button>
+        <button class="filter-btn" type="button" data-filter="活动" aria-pressed="false">活动</button>
+        <button class="filter-btn" type="button" data-filter="公益" aria-pressed="false">公益</button>
+      </div>
+
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-tags="产地 活动" data-text="武夷 冬制 炭焙 十二月 茶叙 探访编号 A-231">
+          <span class="chip">产地</span>
+          <h3>冬制炭焙开炉：武夷山场进入慢火阶段</h3>
+          <p>十二月中旬，武夷山场的冬制炭焙正式开炉。与前一年的低温长烘不同，今年更强调“留香不夺香”，师傅们把每轮九十分钟调整为分段控温。本次探访编号 A-231，天气阴转晴，海拔区间四百二十米至六百一十米。</p>
+          <span class="meta">发布：2026-12-01 · 探访编号 A-231</span>
+        </article>
+
+        <article class="news-item" data-tags="人物" data-text="返乡青年 制茶师傅 访谈 人物档案 编号 P-086">
+          <span class="chip">人物</span>
+          <h3>人物档案 P-086：把手工做青留住的九零后师傅</h3>
+          <p>在闽北的一个自然村，制茶师傅阿梧用五年时间把一台停用的摇青机重新修好，只为在雨季替手工做青兜底。访谈中他提到，父母那一代靠经验，他这一代希望把经验写成可复用的记录表。</p>
+          <span class="meta">发布：2026-11-26 · 人物档案 P-086</span>
+        </article>
+
+        <article class="news-item" data-tags="活动" data-text="城市茶叙 冬藏 温度 场次 预约 十二月">
+          <span class="chip">活动</span>
+          <h3>十二月城市茶叙：冬藏与温度</h3>
+          <p>本季茶叙以“冬藏与温度”为题，围绕存茶环境、冲泡水温与器具保温展开比对实验。三场城市场次分别设在华南、华中和西南，每场限二十五人，现场提供三组对照茶样与一份温湿度记录卡。</p>
+          <span class="meta">发布：2026-11-20 · 活动场次 C-126</span>
+        </article>
+
+        <article class="news-item" data-tags="公益" data-text="公益茶课 社区 青少年 杯测 讲解 报名">
+          <span class="chip">公益</span>
+          <h3>公益茶课新增三个社区站</h3>
+          <p>面向青少年与社区长者的公益茶课新增三个站点，课程内容包括基础杯测、茶具清洁与冲泡水温安全提示。课堂不涉及任何产品销售，报名通过社区公告栏与本期主页入口同步开放。</p>
+          <span class="meta">发布：2026-11-15 · 站点编号 V-032</span>
+        </article>
+
+        <article class="news-item" data-tags="产地" data-text="春汛 山路 采茶 采制周期 记录 早春">
+          <span class="chip">产地</span>
+          <h3>探访手记：春汛让采制窗口提前了两天</h3>
+          <p>今年早春的连续降雨把采制窗口整体前移。团队依照事先设定的备忘清单，提前完成萎凋场地防潮布置与备用炭源清点，最终保留了完整的一批手工样本。该批样本的温湿度曲线已收录至主页档案。</p>
+          <span class="meta">发布：2026-04-08 · 探访编号 A-209</span>
+        </article>
+
+        <article class="news-item" data-tags="人物 活动" data-text="会员 陪访 茶叙 主持人 招募 城市">
+          <span class="chip">人物</span>
+          <h3>茶叙主持人招募：欢迎具备讲解经验的会员报名</h3>
+          <p>为了让茶叙现场更重视交流而非单向讲述，我们面向会员招募城市主持人。入选者将接受统一的资料审核与现场试讲，并获得年度陪访名额。一品探花主页会公开主持人的资历摘要，便于参与者提前了解。</p>
+          <span class="meta">发布：2026-11-05 · 招募批次 H-014</span>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">没有找到匹配的内容，请尝试更换关键词，或点击“全部”查看完整资讯列表。</p>
+    </div>
+  </section>
+
+  <!-- ================= 会员权益 ================= -->
+  <section id="service" aria-labelledby="serviceTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Membership</span>
+        <h2 id="serviceTitle">一品探花会员权益说明</h2>
+        <p>会员体系围绕“看得到、留得住、带得走”三件事设计，所有权益条目均注明适用条件与年度频次。</p>
+      </div>
+
+      <div class="tiles">
+        <div class="tile">
+          <div class="ico" aria-hidden="true">访</div>
+          <h3>产地陪访</h3>
+          <p>每年两次产地陪访名额，需提前三十天预约，行程包含采制现场观察、制作流程讲解与当日日程记录。适合希望理解工艺细节的深度爱好者。</p>
+        </div>
+        <div class="tile">
+          <div class="ico" aria-hidden="true">叙</div>
+          <h3>城市茶叙</h3>
+          <p>会员可优先报名城市主题茶叙，每场提供三组对照茶样与一份冲泡参数卡。主持人由会员招募与内部审核共同产生，现场不允许产品推销。</p>
+        </div>
+        <div class="tile">
+          <div class="ico" aria-hidden="true">存</div>
+          <h3>仓储代管</h3>
+          <p>提供小批量仓储代管，记录温湿度并按季度出具环境简报。代管期内可申请一次开箱复查，附影像记录，方便判断陈化走向。</p>
+        </div>
+        <div class="tile">
+          <div class="ico" aria-hidden="true">询</div>
+          <h3>顾问答疑</h3>
+          <p>每人每季度可获得两次一对一咨询，内容涵盖器具适配、冲泡水温与常见异味排查。咨询记录可保存至个人档案，便于下次比对。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 探访场景 ================= -->
+  <section id="scene" aria-labelledby="sceneTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Scenes</span>
+        <h2 id="sceneTitle">三类典型探访场景</h2>
+        <p>从山场到城市客厅，一品探花主页把探访拆成可被普通人参与的三个步骤，降低初学者的进入门槛。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=800&q=60"
+               alt="一品探花探访队伍在山地茶园步道行进，记录当日天气与海拔" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">山场</span>
+            <h3>清晨的采制现场</h3>
+            <p>天未亮便出发，先看露水与叶片舒展程度，再与采茶人确认当日批次。团队会同步记录温度、海拔与采摘起始时间，作为后续冲对比对的基础数据。</p>
+            <span class="meta">建议时长：半日 · 装备：防滑鞋与保温壶</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1546456073-6712f79251bb?auto=format&fit=crop&w=800&q=60"
+               alt="一品探花制茶工作间内，师傅在竹匾前摊晾茶叶并查看干燥程度" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">工作间</span>
+            <h3>手工作业与记录</h3>
+            <p>在制茶工作间里，参与者被要求只观察不干预。师傅每完成一个环节会简短说明判断依据，例如叶片柔软度、香气走向与含水状态，并当场填写工艺记录表。</p>
+            <span class="meta">建议时长：两小时 · 注意事项：远离热源</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=60"
+               alt="一品探花城市茶叙现场，参与者围坐长桌进行对照茶样杯测与记录" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">茶叙</span>
+            <h3>城市客厅的对照品鉴</h3>
+            <p>茶叙现场通常安排三组对照：同批不同水温、同水温不同器型、同器型不同投茶量。参与者填写简表后现场交流，差异点会被记录并附在当期资讯末尾。</p>
+            <span class="meta">建议时长：九十分钟 · 人数：限二十五人</span>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:1.4rem;color:var(--ink-soft);font-size:.93rem">
+        场景之间可以串联成一整天的行程：上午入山，午后进工作间，傍晚回到城市客厅复盘。
+        一品探花主页会在每期活动页公布完整时间轴，参与者可只参加其中一段，不必全程跟随。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于一品探花主页的常见问答</h2>
+        <p>以下问题来自会员与初次到访者的真实咨询，答案会随政策调整同步更新。</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>一品探花主页主要提供哪些内容？</summary>
+          <p>主页集中呈现品牌动态、探访记录、人物档案、城市茶叙排期与会员权益说明。它更像一份持续更新的公开档案库，而非单纯的展示页面，因此每期内容都带有编号、日期与可回溯的现场信息。</p>
+        </details>
+        <details>
+          <summary>没有茶类基础，可以参加产地探访吗？</summary>
+          <p>可以。探访行程按“观察—听讲—记录”组织，不要求参与者具备专业品鉴能力。我们会提前发放一份两页的观察清单，帮助初学者从天气、手感与香气三个最容易感知的角度入手。</p>
+        </details>
+        <details>
+          <summary>会员年卡的权益能否转让或累计？</summary>
+          <p>陪访名额与顾问咨询次数不可跨年度累计，但可在同一自然年内转赠给直系亲属或长期共同饮茶的伙伴，转赠需提前七个工作日提交登记，登记完成后可获得新的凭证编号。</p>
+        </details>
+        <details>
+          <summary>城市茶叙现场会销售产品吗？</summary>
+          <p>不会。茶叙现场明确禁止任何形式的推销与扫码下单，现场仅提供对照茶样与记录用纸。如对样品有进一步了解需求，可在活动结束后通过会员顾问预约单独咨询。</p>
+        </details>
+        <details>
+          <summary>如何确认资讯内容的时间与地点信息可靠？</summary>
+          <p>每条资讯末尾都会标注探访编号、发布日期与对应的天气或场次信息。会员可凭编号向顾问索取当期的原始记录摘要，包含海拔、温湿度区间与拍摄日期，用于交叉核对。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="joinTitle">预约一次属于你的探花行程</h2>
+          <p>
+            填写联系方式与意向类型，我们会在两个工作日内回访，确认场次、名额与注意事项。
+            无论你是第一次接触茶的都市上班族，还是已有多年仓储经验的老茶客，一品探花都准备了对应的行程深度。
+          </p>
+        </div>
+        <form class="cta-form" id="joinForm" novalidate>
+          <label class="sr-only" for="joinName">称呼</label>
+          <input id="joinName" name="name" type="text" placeholder="怎么称呼您" required>
+          <label class="sr-only" for="joinPhone">联系方式</label>
+          <input id="joinPhone" name="phone" type="tel" placeholder="手机号或邮箱" required>
+          <label class="sr-only" for="joinType">意向类型</label>
+          <select id="joinType" name="type">
+            <option value="产地陪访">产地陪访</option>
+            <option value="城市茶叙">城市茶叙</option>
+            <option value="会员咨询">会员咨询</option>
+            <option value="公益茶课">公益茶课</option>
+          </select>
+          <button class="btn" type="submit">提交预约意向</button>
+          <p class="form-msg" id="joinMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site" aria-label="页脚信息">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>一品探花主页</h3>
+        <p>
+          一品探花坚持实地先行的探访方式，以茶为媒介记录产地、工艺与人。主页所列场次、编号与权益条目均可向会员顾问核验，
+          欢迎通过页面导航或搜索框快速找到你关心的内容。
+        </p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#brand">品牌故事</a></li>
+          <li><a href="#news">最新资讯</a></li>
+          <li><a href="#service">会员权益</a></li>
+          <li><a href="#scene">探访场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">预约体验</a></li>
+          <li><a href="#news">资讯检索</a></li>
+          <li><a href="#service">权益核对</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li>回访时间：工作日 9:30–18:00</li>
+          <li>咨询邮箱：hello@yipintanhua.example</li>
+          <li>城市茶叙：每月第一周开放报名</li>
+          <li>公益茶课：社区站点同步公告</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 一品探花主页 · 品牌官方信息窗口</span>
+      <span>页面内容更新日期：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.yipintanhua.example/#website",
+      "url":"https://www.yipintanhua.example/",
+      "name":"一品探花主页",
+      "inLanguage":"zh-CN",
+      "description":"一品探花主页是品牌官方入口，提供一品探花最新资讯、人物故事、公益活动、会员权益与线下体验预约。",
+      "publisher":{"@id":"https://www.yipintanhua.example/#brand"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.yipintanhua.example/#brand",
+      "name":"一品探花",
+      "url":"https://www.yipintanhua.example/",
+      "logo":"https://www.yipintanhua.example/logo.png",
+      "description":"一品探花是以实地探访为核心的茶文化品牌，记录产地采制、制茶人物与城市茶叙活动。",
+      "contactPoint":{
+        "@type":"ContactPoint",
+        "contactType":"customer service",
+        "email":"hello@yipintanhua.example",
+        "availableLanguage":["zh-CN"]
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  if (navToggle && mainNav) {
+    navToggle.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    mainNav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = '☰';
+      }
+    });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 复制链接 ---------- */
+  var copyBtn = document.getElementById('copyLink');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('页面链接已复制，可分享给朋友');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        var tmp = document.createElement('textarea');
+        tmp.value = url;
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); showToast('页面链接已复制，可分享给朋友'); }
+        catch (err) { showToast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(tmp);
+      }
+    });
+  }
+
+  /* ---------- 资讯筛选 + 搜索过滤 ---------- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var newsItems = Array.prototype.slice.call(document.querySelectorAll('#newsList .news-item'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('siteSearch');
+  var activeFilter = 'all';
+
+  function applyFilter() {
+    var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    newsItems.forEach(function (item) {
+      var tags = (item.getAttribute('data-tags') || '');
+      var text = ((item.getAttribute('data-text') || '') + ' ' + item.textContent).toLowerCase();
+      var matchTag = (activeFilter === 'all') || tags.indexOf(activeFilter) !== -1;
+      var matchText = q === '' || text.indexOf(q) !== -1;
+      var show = matchTag && matchText;
+      item.style.display = show ? '' : 'none';
+      if (show) { visible++; }
+    });
+    if (emptyTip) { emptyTip.style.display = visible === 0 ? 'block' : 'none'; }
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      applyFilter();
+      var q = searchInput.value.trim();
+      if (q.length >= 2) {
+        var hits = newsItems.filter(function(i){ return i.style.display !== 'none'; }).length;
+        showToast(hits > 0 ? ('找到 ' + hits + ' 条与“' + q + '”相关的资讯') : '未找到相关内容，可尝试“茶叙”“产地”等词');
+      }
+    });
+  }
+
+  /* ---------- 预约表单反馈 ---------- */
+  var joinForm = document.getElementById('joinForm');
+  var joinMsg = document.getElementById('joinMsg');
+  if (joinForm) {
+    joinForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('joinName').value.trim();
+      var phone = document.getElementById('joinPhone').value.trim();
+      var type = document.getElementById('joinType').value;
+      if (name.length < 1) { joinMsg.textContent = '请先填写您的称呼。'; return; }
+      if (phone.length < 5) { joinMsg.textContent = '请填写有效的手机号或邮箱，便于我们回访。'; return; }
+      joinMsg.textContent = '已收到「' + name + '」的' + type + '意向，两个工作日内将通过 ' + phone + ' 与您联系。';
+      joinForm.reset();
+      showToast('预约意向已提交，感谢你的信任');
+    });
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 420) { toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          navLinks.forEach(function (a) { a.classList.remove('active'); });
+          var idx = sections.indexOf(en.target);
+          if (idx > -1) { navLinks[idx].classList.add('active'); }
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) { io.observe(s); } });
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
